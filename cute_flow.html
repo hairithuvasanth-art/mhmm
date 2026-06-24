@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>us</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #0b0b0d;
+      color: #f2f2f2;
+      overflow: hidden;
+    }
+
+    .box {
+      position: absolute;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    p {
+      font-size: 16px;
+      color: #bdbdbd;
+    }
+
+    button {
+      padding: 10px 14px;
+      margin: 6px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #1f1f24;
+      color: white;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background: #2a2a31;
+    }
+
+    .float {
+      position: absolute;
+      animation: fall 3s linear forwards;
+      font-size: 18px;
+    }
+
+    @keyframes fall {
+      from { transform: translateY(-20px); opacity: 1; }
+      to { transform: translateY(100vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h1 id="q">hey… come here for a sec</h1>
+  <div id="btns">
+    <button onclick="step1()">ok</button>
+    <button onclick="step1()">yeah</button>
+  </div>
+</div>
+
+<script>
+function step1(){
+  const q = document.getElementById("q");
+  const btns = document.getElementById("btns");
+
+  q.innerText = "I’ve been meaning to say something";
+  btns.innerHTML = `<button onclick="step2()">ok</button>`;
+}
+
+function step2(){
+  const q = document.getElementById("q");
+  const btns = document.getElementById("btns");
+
+  q.innerText = "you make my day better without even trying";
+  btns.innerHTML = `<button onclick="step3()">...</button>`;
+}
+
+function step3(){
+  const q = document.getElementById("q");
+  const btns = document.getElementById("btns");
+
+  q.innerText = "like fr, it’s just you";
+  btns.innerHTML = `<button onclick="step4()">continue</button>`;
+}
+
+function step4(){
+  const q = document.getElementById("q");
+  const btns = document.getElementById("btns");
+
+  q.innerText = "so I’m just gonna say it";
+  btns.innerHTML = `<button onclick="final()">go on</button>`;
+}
+
+function final(){
+  document.body.innerHTML = `
+    <div class="box">
+      <h1>I love you</h1>
+      <p>like actually, not in a complicated way</p>
+      <p>just you. that’s it.</p>
+      <p style="margin-top:15px;">🙂</p>
+
+      <button onclick="reply('yes')">I love you too</button>
+      <button onclick="reply('ok')">...</button>
+    </div>
+  `;
+
+  rain(["💙","❤️","✨"]);
+}
+
+function reply(type){
+  if(type === "yes"){
+    document.body.innerHTML = `
+      <div class="box">
+        <h1>ok 🙂</h1>
+        <p>that’s all I needed to hear</p>
+        <p>we’re good</p>
+      </div>
+    `;
+  } else {
+    document.body.innerHTML = `
+      <div class="box">
+        <h1>ok 👍</h1>
+        <p>I still meant it</p>
+        <p>that’s fine</p>
+      </div>
+    `;
+  }
+
+  rain(["💙","❤️"]);
+}
+
+function rain(arr){
+  setInterval(() => {
+    const d = document.createElement("div");
+    d.className = "float";
+    d.innerText = arr[Math.floor(Math.random() * arr.length)];
+    d.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(d);
+
+    setTimeout(() => d.remove(), 3000);
+  }, 200);
+}
+</script>
+
+</body>
+</html>
